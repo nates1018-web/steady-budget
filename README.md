@@ -38,6 +38,25 @@ The first build takes a few minutes. Your data is saved as JSON in your user dat
 
 `--screenshot <file.png>` starts the app, draws about 120 frames, saves a picture and exits.
 
+## "Access is denied" in the terminal?
+
+The words just before the message tell you which of these it is:
+
+- **The terminal says `C:\Windows\System32>`** (common when it was opened "as administrator"). It's in the
+  wrong place. Close it, open the unzipped `steady-budget` folder in File Explorer, click the address bar,
+  type `cmd` and press Enter. That opens a terminal already inside the folder. Then run `cargo run --release`.
+- **`An Application Control policy has blocked this file (os error 4551)`**, or **`Access is denied. (os error 5)`**
+  while compiling. Windows security (Smart App Control, Defender or antivirus) is blocking the small helper
+  programs Rust makes while building. Easiest fixes, in order:
+  1. Run the same command again — it often works the second time.
+  2. Move the folder out of OneDrive / Downloads / Desktop to something like `C:\steady-budget` and build there
+     (OneDrive can lock files while it syncs them).
+  3. In *Windows Security → Virus & threat protection → Manage settings → Exclusions*, add the folder.
+  Turning off Smart App Control also works but can't be turned back on, so only do that if you're comfortable.
+- **`git clone` says access denied / repository not found.** The repository is private; sign in first
+  (`gh auth login`) or just use **Download ZIP** from the GitHub page instead.
+- **Trying to run it from inside the zip.** Extract the zip first (see above).
+
 ## Note for Windows GNU toolchain users
 
 On a machine without a working GNU `dlltool`, builds may need a local `.cargo/config.toml`
