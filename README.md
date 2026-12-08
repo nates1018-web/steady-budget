@@ -12,7 +12,16 @@ This is a Rust *project* (a folder of files), not a single file.
 **Easiest — as a zip:**
 1. Sign in to GitHub and open this repository's page.
 2. Click the green **Code** button, then **Download ZIP**.
-3. Unzip it anywhere.
+3. Unzip it (see below).
+
+**How to unzip:**
+- **Windows:** open your Downloads folder, right-click the zip file (`steady-budget-main.zip`), choose
+  **Extract All…**, then **Extract**. A normal folder with the same name opens. (On Windows 11 you can
+  also pick *Show more options* if you don't see it.)
+- **Mac:** double-click the zip file; the folder appears next to it.
+- **Linux:** right-click → *Extract Here*, or run `unzip steady-budget-main.zip` in a terminal.
+
+You can't run the app from inside the zip — extract it first.
 
 **Or with git:** `git clone https://github.com/nates1018-web/steady-budget.git`
 (the repository is private, so you need to be signed in as its owner).
