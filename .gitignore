@@ -1,0 +1,7 @@
+# build output and test pictures
+target/
+shots/
+
+# local-only build helpers for one Windows machine (absolute paths, large binaries)
+.cargo/
+tools/
